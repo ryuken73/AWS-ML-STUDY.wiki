@@ -1,7 +1,8 @@
 #1. Machine Learning 이란
-## 
+ 
 ## 목적 
 Data-Driven Decision  
+
 ## 동작   
  ML 알고리즘이 데이터에서 패턴을 찾고  
  이 패턴을 학습해서 수학적 모델을 만들고   
