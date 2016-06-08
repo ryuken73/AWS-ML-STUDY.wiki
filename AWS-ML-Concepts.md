@@ -138,7 +138,7 @@ Data-Driven Decision
 
 - 보통 70%~80%는 Training용으로 20%~30%는 evaluation용으로 데이터를 나눈다.
 
-## Training The Model 
+## 모델 트레이닝 ( Training The Model ) 
 
 - ML 알고리즘에 trainig 데이터를 줘서 모델을 만든다.
 
@@ -189,4 +189,13 @@ Data-Driven Decision
 . Regulation은 model이 overfitting되는것을 막는다.
   (데이터에 대해서 generalize하지 않고 memorize하는 결과)
 . 방법은 너무 강한 weight value에는 약각의 penalty를 부여하는 것으로
+
+## 모델 정확성 측정 ( Evaluating Model Accuracy )
+- 만들어진 ML이 처음보는 데이터에 대해서 잘 예측을 하는지 Check하는 행위
+- ML task 종류에 따라 아래 3가지의 방식이 있다.
+
+## Binary Classification
+## Multiclass Classification
+
+
 
