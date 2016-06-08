@@ -166,29 +166,29 @@ Data-Driven Decision
 
 ### Training Parameters
 
-- Amazon ML은 hyperparameter 또는 training parameter라는 입력을 통해
+- Amazon ML은 hyperparameter 또는 training parameter라는 입력을 통해  
   모델의 quailty를 control하는 방법을 제공하고 있다.
 
 1. Learning Rate
-. AWS에서 자동으로 선택해줌
+. AWS에서 자동으로 선택해줌  
 
 2. Model Size
-. 최종 모델의 사이즈
-. 너무 작게하면 모델의 품질이 안좋아 질 수 도 있음
+. 최종 모델의 사이즈  
+. 너무 작게하면 모델의 품질이 안좋아 질 수 도 있음  
 
 3. Number of Pass
-. 데이터 access의 빈도 ( 하나의 record를 몇번 watch할것인지 )
-. 작은 데이터는 pass를 많이, 많은 데이터는 적게 하는걸로.
-. 일반적으로는 pass가 많으면 모델이 정확해진다.
+. 데이터 access의 빈도 ( 하나의 record를 몇번 watch할것인지 )  
+. 작은 데이터는 pass를 많이, 많은 데이터는 적게 하는걸로.  
+. 일반적으로는 pass가 많으면 모델이 정확해진다.  
 
 4. Data Shuffling
-. 데이터 섞기
-. 쏠려있는 데이터에 의해서 ML이 의도와 다르게 학습할 수 있다.
+. 데이터 섞기  
+. 쏠려있는 데이터에 의해서 ML이 의도와 다르게 학습할 수 있다.  
 
 5. Regulation
-. Regulation은 model이 overfitting되는것을 막는다.
-  (데이터에 대해서 generalize하지 않고 memorize하는 결과)
-. 방법은 너무 강한 weight value에는 약각의 penalty를 부여하는 것으로
+. Regulation은 model이 overfitting되는것을 막는다.  
+  (데이터에 대해서 generalize하지 않고 memorize하는 결과)  
+. 방법은 너무 강한 weight value에는 약각의 penalty를 부여하는 한다.  
 
 ## 모델 정확성 측정 ( Evaluating Model Accuracy )
 - 만들어진 ML이 처음보는 데이터에 대해서 잘 예측을 하는지 Check하는 행위
@@ -196,8 +196,28 @@ Data-Driven Decision
 
 ## Binary Classification
 ![Score Distribution for BCM](https://s3.ap-northeast-2.amazonaws.com/ryu0609/mlconcepts_image2.png)
+- Binary Classification의 output은 예측점수(prediction score)이다.
+- 주어지는 cut-off에 따라 positive class,negative class로 나눠진다.
+- 예측결과는 총 4개의 영역으로 나눠진다.
+  True- Positive : 실제 True를 True로 예측  
+  False-Positive : 실제 False를 True로 예측  
+  True -Negative : 실제 True를 False로 예측  
+  False-Negative : 실제 False를 False로 예측  
+- 품질 측정 척도는 아래와 같이 다양하다.
+  Accuracy  : 정확도 ( true를 true로 false를 false로 예측하는 능력 )
+  Precision : 정밀도 ( true라고 예측한 것들중에 진짜 true의 빈도 )
+  Recall    : true를 true라고 예측하는 능력 
+  False Positive Rate
+- 각 어플리케이션의 용도에 따라 척도의 중요도가 다르다. 
+
 
 ## Multiclass Classification
+![Confusion Matrix for a MCM](https://s3.ap-northeast-2.amazonaws.com/ryu0609/mlconcepts_image3.png)
 
-
+- Binary Classification과는 다르게 cut-off는 필요없다.
+- 결과가 가장 높은 점수를 얻은 class명이다.
+- 특정 점수 이상의 높은 점수를 받는 경우만 예측치로 사용하고자 할때는
+  cut-off설정할 수 있다.
+- multiclass 에서는 위 confusion matrix를 review하는게 유용하다.
+- confusion matrix를 통해 각 class별로 정답율/오답율을 쉽게 볼 수 있다.
 
