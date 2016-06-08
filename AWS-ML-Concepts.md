@@ -30,7 +30,7 @@ Data-Driven Decision
 #3. ML을 언제 사용하나
 
 ## ML을 사용하기 좋은 상황  
-   - rule을 적용 할 수 없거나, 변수가 너무 많아서 정밀하게 만들어야 하는 경우  
+   - Rule을 적용 할 수 없거나, 변수가 너무 많아서 정밀하게 만들어야 하는 경우  
  
 ## ML을 쓰지 말아야 할 때  
    - ML 없이도 명확히 해결가능한 문제 ( 룰, 계산, 해결방법이 가시적인 경우 )  
@@ -40,26 +40,26 @@ Data-Driven Decision
 
 ## 일반적인 스텝
   1. 명확한 정의 : 입력변수, 모델이 예측해서 내놓을 답  
-  2. 데이터 수집 ( collect, clean, prepare ) : 데이터의 quality가 중요  
+  2. 데이터 수집 ( Collect, Clean, Prepare ) : 데이터의 quality가 중요  
   3. ML 알고리즘에 데이터를 feed해서 학습  
   4. 학습된 모델을 사용해서 새로운 데이터들을 적용해서 결과 예측  
 
 ## 문제규정하기 ( Formulating the problem )  
 
    - 문제가 둘중 하나선택문제인가, 여러개를 분류것인가, 회귀분석문제인가를 명확히 한다.  
-```
+
       예) 물건을 만들 때 얼마나 많은 물건을 만들어야 하는가에 대한 판단을 ML로 한다면  
           여러가지의 접근법이 있다. ( 얼마나 팔릴것인가?(회귀분석), 10개이상팔릴것인가?(binary) )  
-```
+
    - 되도록 문제를 간단하게 하고, 가장 간단한것을 타겟으로 해라.  
    - 어떤 타겟이 나에게 가장 간단하게 의미가 있는지를 결정하는 것이 매우 중요하다.   
       (답하지 않는 모델이 될 수 있다..)  
 
 
-## 정답이 포함된 데이터 모으기 ( Collecting Labeled Data )  
+## Labeled 데이터 모으기 ( Collecting Labeled Data )  
    - Labeled Data : 목표로 하는 답이 기술된 데이터  
    - Supervised ML 알고리즘은 이 Labeled Data로 부터 학습한다.  
-   - 데이터가 꼭 포함해야 하는 두가지 : The Target(answer), Variables/Features(변수들)
+   - 데이터가 꼭 포함해야 하는 두가지 : **The Target(answer), Variables/Features(변수들)**
    - 만약, 이메일 분류의 문제라면 target은 이 메일이 spam 인지 아닌지를 나타내는 값이다.  
      그에 비해 variables가 될 수 있는 것은, 보낸사람 주소, 제목, 내용, 전송시간, 그 전의 이력
    - 이 labeled form의 데이터를 모으는것이(때로 가공하는 것이) ML에서 제일 중요한 단계이기도 하다
@@ -67,10 +67,27 @@ Data-Driven Decision
 
 ## 분석하기 ( Analyzing Your Data )
    - ML 알고리즘에 데이터를 제공하기 전에, 전체 데이터에 대한 조사가 필요하다.
+   - 조사하는 유효한 방법은 summarize와 visualize 이다.
    - 데이터의 품질이 모델의 예측신뢰도를 결정한다.
    - 분석을 할때는 아래 두가지를 고려한다.
      
-     데이터의 요약 - 데이터의 분포(치우치지 않았는지)와 분야전문가가 봤을 때 적절한 데이터인지
-     데이터의 인과관계 - variable과 target의 연관성을 아는것이 중요하다.  
-     AWS에서는 data source에 대한 review에서 데이터 분석결과를 볼 수 있다.
+     데이터의 요약 - 데이터의 분포를 파악하고 (치우치지 않았는지)와 분야전문가가 봤을 때 적절한 데이터인지  
+     데이터의 인과관계 - variable과 target의 연관성을 아는것이 중요하다.    
+     _AWS에서는 data source에 대한 review에서 데이터 분석결과를 볼 수 있다._
     
+## 변수 가공하기 ( Feature Processing )
+   - 변수가 더욱 의미가 있도록 가공하는 것을 "Feature Processing"이라고 한다.  
+   - 예를 들면, 특정 이벤트가 발생한 날짜나 시간은 이미 지나가서 다시오지 않을 것이므로 미래예측에는 별    
+     도움이 되지 않는다. 이런 경우, 시간은 하루중에 언제로, 날짜는 요일 또는 월로 바꿀 수 있다.    
+   - 몇가지 예를 들면 아래와 같다.    
+     . 값이 비어있거나 유효하지 않은 값을 의미있는 데이터로 바꾼다. (중간값이 일반적이다.)  
+     . 다른 변수와 Cartesian Product 한 결과를 변수로 잡는다.  
+_`(도시,위성도시,농촌) 과 (서울, 경기도, 강원도) 가 있다면 서울_도시, 서울_위성도시 같은 9개의 변수로 구체화 할 수 있다.`_
+     . 개별 숫자값들과 목표값은 linear하지 못한 경우가 많은데, 이를 category화 해서 linear하게 만든다.  
+     . Domain-Specific Feature : 가로,세로,높이 변수가 있으면 이를 곱해서 용량이라는 새변수를 만든다.  
+     . Variable-Specific Feature : 값이 텍스트인 경우, unigram이나 bigrams로 values를 나눌 수 있다. 
+_```   
+        "the fox jumped over the fence"  
+        _`unigrams "the","fox","jumped","over","the","fence"  
+        _`bigrams : "the fox", "fox jumped", "jumped over", "over the", "the fencse"  
+```_                        
