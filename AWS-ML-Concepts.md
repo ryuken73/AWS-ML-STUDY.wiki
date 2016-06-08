@@ -115,13 +115,41 @@ Data-Driven Decision
    - 몇가지 예를 들면 아래와 같다.    
 
      . 값이 비어있거나 유효하지 않은 값을 의미있는 데이터로 바꾼다. (중간값이 일반적이다.)  
+
      . 다른 변수와 Cartesian Product 한 결과를 변수로 잡는다.  
-`      (도시,위성도시,농촌) 과 (서울, 경기도, 강원도) 가 있다면 서울_도시, 서울_위성도시 같은 9개의 변수로 구체화 할 수 있다.`  
+
+`(도시,위성도시,농촌) 과 (서울, 경기도, 강원도) 가 있다면 서울_도시, 서울_위성도시 같은 9개의 변수로 구체화 할 수 있다.`  
+
      . 개별 숫자값들과 목표값은 linear하지 못한 경우가 많은데, 이를 category화 해서 linear하게 만든다.  
+
      . Domain-Specific Feature : 가로,세로,높이 변수가 있으면 이를 곱해서 용량이라는 새변수를 만든다.  
+
      . Variable-Specific Feature : 값이 텍스트인 경우, unigram이나 bigrams로 values를 나눌 수 있다. 
 ```   
    문장 : "the fox jumped over the fence"  
    unigrams "the","fox","jumped","over","the","fence"  
    bigrams : "the fox", "fox jumped", "jumped over", "over the", "the fencse"  
-```                       
+```
+
+## 데이터 나누기 ( Training vs Evaluation )
+
+  - Evaluation : 만들어진 모델의 quality를 측정하는 행위
+
+  - 보통 70%~80%는 Training용으로 20%~30%는 evaluation용으로 데이터를 나눈다.
+
+## Training The Model 
+
+  - ML 알고리즘에 trainig 데이터를 줘서 모델을 만든다.
+
+### Linear Models            
+   
+  - 수많은 모델이 있지만 아마존 ML은 Linear Model을 사용한다.
+
+  - model이 feature들의 linear combination으로 나타난다.
+
+  - 예를 들어 Target이 보험계약체결할 건수이고 variable이 나이와 소득이라고 하면  
+    간단한 linear model은 다음과 같다.
+
+`   Eatimated Target = 0.2 + 5*age + 0.0003*income `
+
+### Learning Algorithm           
