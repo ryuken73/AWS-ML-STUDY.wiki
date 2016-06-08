@@ -153,5 +153,40 @@ Data-Driven Decision
 
   `Eatimated Target = 0.2 + 5*age + 0.0003*income`
 
-
 ### Learning Algorithm           
+
+- 알고리즘이 하는일은 모델에 필요한 weight를 배우는 것인데, weight란 모델이
+  배우고 있는 패턴이 데이터의 관계를 얼마나 잘 반영하느냐의 정도이다.
+
+- 러닝 알고리즘은 loss function과 optimization technique을 가지고 있다.
+
+- loss란 모델이 예측한 target값이 실제와는 다를때 발생하는 일종의 penalty다
+
+- optimization technique는 이 loss를 줄이는 방법을 계속 찾는것이다.
+
+### Training Parameters
+
+- Amazon ML은 hyperparameter 또는 training parameter라는 입력을 통해
+  모델의 quailty를 control하는 방법을 제공하고 있다.
+
+1. Learning Rate
+. AWS에서 자동으로 선택해줌
+
+2. Model Size
+. 최종 모델의 사이즈
+. 너무 작게하면 모델의 품질이 안좋아 질 수 도 있음
+
+3. Number of Pass
+. 데이터 access의 빈도 ( 하나의 record를 몇번 watch할것인지 )
+. 작은 데이터는 pass를 많이, 많은 데이터는 적게 하는걸로.
+. 일반적으로는 pass가 많으면 모델이 정확해진다.
+
+4. Data Shuffling
+. 데이터 섞기
+. 쏠려있는 데이터에 의해서 ML이 의도와 다르게 학습할 수 있다.
+
+5. Regulation
+. Regulation은 model이 overfitting되는것을 막는다.
+  (데이터에 대해서 generalize하지 않고 memorize하는 결과)
+. 방법은 너무 강한 weight value에는 약각의 penalty를 부여하는 것으로
+
