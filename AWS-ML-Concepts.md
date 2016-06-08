@@ -195,6 +195,8 @@ Data-Driven Decision
 - ML task 종류에 따라 아래 3가지의 방식이 있다.
 
 ## Binary Classification
+![Score Distribution for BCM](https://s3.ap-northeast-2.amazonaws.com/ryu0609/mlconcepts_image2.png)
+
 ## Multiclass Classification
 
 
