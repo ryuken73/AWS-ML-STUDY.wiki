@@ -198,16 +198,16 @@ Data-Driven Decision
 ![Score Distribution for BCM](https://s3.ap-northeast-2.amazonaws.com/ryu0609/mlconcepts_image2.png)
 - Binary Classification의 output은 예측점수(prediction score)이다.
 - 주어지는 cut-off에 따라 positive class,negative class로 나눠진다.
-- 예측결과는 총 4개의 영역으로 나눠진다.
+- 예측결과는 총 4개의 영역으로 나눠진다.  
   True- Positive : 실제 True를 True로 예측  
   False-Positive : 실제 False를 True로 예측  
   True -Negative : 실제 True를 False로 예측  
   False-Negative : 실제 False를 False로 예측  
-- 품질 측정 척도는 아래와 같이 다양하다.
-  Accuracy  : 정확도 ( true를 true로 false를 false로 예측하는 능력 )
-  Precision : 정밀도 ( true라고 예측한 것들중에 진짜 true의 빈도 )
-  Recall    : true를 true라고 예측하는 능력 
-  False Positive Rate
+- 품질 측정 척도는 아래와 같이 다양하다.  
+  Accuracy  : 정확도 ( true를 true로 false를 false로 예측하는 능력 )  
+  Precision : 정밀도 ( true라고 예측한 것들중에 진짜 true의 빈도 )  
+  Recall    : true를 true라고 예측하는 능력   
+  False Positive Rate  
 - 각 어플리케이션의 용도에 따라 척도의 중요도가 다르다. 
 
 
@@ -221,3 +221,7 @@ Data-Driven Decision
 - multiclass 에서는 위 confusion matrix를 review하는게 유용하다.
 - confusion matrix를 통해 각 class별로 정답율/오답율을 쉽게 볼 수 있다.
 
+
+## Regression
+
+- 
