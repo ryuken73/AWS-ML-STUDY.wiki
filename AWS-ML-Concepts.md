@@ -249,3 +249,18 @@ Data-Driven Decision
   개선을 해야한다. ( 새로운 feature를 넣거나, n-gram을 늘이거나 하는 등의 강화)
 - overfitting일 때는 좀 더 loose하게 만들어 줘야한다.
   ( feature combination을 좀 더 적게 가져간다든가, n-gram을 줄이거나 하는..)
+
+## Using the Model to Make Predictions
+
+### Bulk Predictions
+- low-latency 환경 : 급합지 않게 배치로 실행
+- 예를 들어 모든 고객에 대해서 다음 프로모션에 응할 score
+
+### Online Predictions
+- high-latency 환경 : one-by-one으로 처리
+- 예를 들어, 이 메일이 스팸인가 아닌가?
+
+## Retraining Models on New Data
+- 정확하게 모델이 예측하기 위해서는 자기가 배운 데이터와 비슷한게 실제여야한다.
+- 하지만 시간이 지나면 실제 데이터의 분포가 바뀌게 되고, 모델은 부정확해진다.
+- 그래서, 새로운 데이터로 계속적인 학습이 필요하다.
