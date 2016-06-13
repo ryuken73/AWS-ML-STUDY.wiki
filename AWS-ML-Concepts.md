@@ -188,13 +188,13 @@ Data-Driven Decision
 5. Regulation
 . Regulation은 model이 overfitting되는것을 막는다.  
   (데이터에 대해서 generalize하지 않고 memorize하는 결과)  
-. 방법은 너무 강한 weight value에는 약각의 penalty를 부여하는 한다.  
+. 방법은 너무 강한 weight value에는 약각의 penalty를 부여하는 것이다.  
 
 ## 모델 정확성 측정 ( Evaluating Model Accuracy )
 - 만들어진 ML이 처음보는 데이터에 대해서 잘 예측을 하는지 Check하는 행위
 - ML task 종류에 따라 아래 3가지의 방식이 있다.
 
-## Binary Classification
+### Binary Classification
 ![Score Distribution for BCM](https://s3.ap-northeast-2.amazonaws.com/ryu0609/mlconcepts_image2.png)
 - Binary Classification의 output은 예측점수(prediction score)이다.
 - 주어지는 cut-off에 따라 positive class,negative class로 나눠진다.
@@ -211,7 +211,7 @@ Data-Driven Decision
 - 각 어플리케이션의 용도에 따라 척도의 중요도가 다르다. 
 
 
-## Multiclass Classification
+### Multiclass Classification
 ![Confusion Matrix for a MCM](https://s3.ap-northeast-2.amazonaws.com/ryu0609/mlconcepts_image3.png)
 
 - Binary Classification과는 다르게 cut-off는 필요없다.
@@ -222,6 +222,30 @@ Data-Driven Decision
 - confusion matrix를 통해 각 class별로 정답율/오답율을 쉽게 볼 수 있다.
 
 
-## Regression
+### Regression
+![Distribution of residuals for a Regression model](https://s3.ap-northeast-2.amazonaws.com/ryu0609/mlconcepts_image4.png)
 
-- 
+- Regression task에서는 목표값과 추정치의 거리를 나타내는 RMSE(root mean squre error)  
+  를 사용해서 모델의 정확성을 측정한다.
+- 보통은 residuals를 살펴본다.
+- residuals는 실제값과 추정치의 차이를 나타낸다.
+- positive residual은 예측치보다 실제값이 큰 경우이고 negative는 그 반대이다.
+- 좋은 모양은 위처럼 벨모양이다.
+
+## 모델 정확성 개선하기 ( Improving Model Accuracy )
+
+- 모델을 만들고 계속 개선하기를 원한다면 아래 과정을 반복하라.
+. Training Data 계속 모으기
+- Feature Processing 더 나은 variable을 추가하거나 만들기
+- learning algorithm의 training parameter를 바꿔본다.
+
+### Underfitting vs. Overfitting
+![](https://s3.ap-northeast-2.amazonaws.com/ryu0609/mlconcepts_image5.png)
+
+- underfitting : training data에 대해서 예측치가 불량할때
+- overfitting : training data에 대해너는 너무나 잘 맞지만 evaluation data에서는 불량할때
+
+- underfitting일 때는 input variables와 target사이의 관계 강화할 수 있는 방향으로
+  개선을 해야한다. ( 새로운 feature를 넣거나, n-gram을 늘이거나 하는 등의 강화)
+- overfitting일 때는 좀 더 loose하게 만들어 줘야한다.
+  ( feature combination을 좀 더 적게 가져간다든가, n-gram을 줄이거나 하는..)
