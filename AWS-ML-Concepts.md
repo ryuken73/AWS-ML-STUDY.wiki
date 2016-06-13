@@ -1,7 +1,7 @@
 #1. Machine Learning 이란
  
 ## 목적 
-Data-Driven Decision  
+- Data-Driven Decision  
 
 ## 동작방식   
 - ML 알고리즘이 데이터에서 패턴을 찾고, 학습해서, 수학적 모델을 만들어 미래를 예측  
