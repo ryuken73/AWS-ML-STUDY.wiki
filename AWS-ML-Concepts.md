@@ -5,8 +5,6 @@ Data-Driven Decision
 
 ## 동작방식   
 - ML 알고리즘이 데이터에서 패턴을 찾고, 학습해서, 수학적 모델을 만들어 미래를 예측  
-  ( 분석을 뛰어넘어 예측의 수준까지 확장 )  
-
 - 필요한것 : 데이터, 알고리즘, 모델
 
 #2. ML을 통해 풀 수 있는 문제 유형
@@ -14,29 +12,21 @@ Data-Driven Decision
 ## 둘중 하나 선택 ( Binary Classification )  
 
 - 고객이 이 제품을 살것인가 사지 않을것인가?  
-
 - 메일이 스팸인가 아닌가?  
-
 - 이 사진이 책인가 동물인가?  
-
 - 이 리뷰가 사람이 썼는가, 로봇이 썼는가?  
 
 ## 여러개 분류 ( Multiclass Classification )  
 
 - 이것이 책인가, 영화인가, 옷인가?  
-
 - 이 영화의 장르가 로맨틱인가, 다큐멘타리인가, 스릴러인가?  
-
 - 이 고객에게 가장 인기좋은 카테고리가 무엇인가?  
 
 ## 회귀 분석  ( Regression Classification )  
 
 - 내일 서울 온도가 몇도시가 될지  
-
 - 어떤 상품이 얼마나 팔릴지  
-
 - 이 application 사용 후 며칠만에 이 사용자가 이탈할지  
-
 - 이 집이 얼마에 팔릴지  
 
 #3. ML을 언제 사용하나
@@ -49,17 +39,13 @@ Data-Driven Decision
 
 - ML 없이도 명확히 해결가능한 문제 ( 룰, 계산, 해결방법이 가시적인 경우 )  
 
-
 #4. ML application 만들기
 
 ## 일반적인 스텝
 
 1. 명확한 정의 : 입력변수, 모델이 예측해서 내놓을 답  
-
 2. 데이터 수집 ( Collect, Clean, Prepare ) : 데이터의 quality가 중요  
-
 3. ML 알고리즘에 데이터를 feed해서 학습  
-
 4. 학습된 모델을 사용해서 새로운 데이터들을 적용해서 결과 예측  
 
 ## 문제규정하기 ( Formulating the problem )  
@@ -78,28 +64,20 @@ Data-Driven Decision
 ## Labeled 데이터 모으기 ( Collecting Labeled Data )  
 
 - Labeled Data : 목표로 하는 답이 기술된 데이터  
-
 - Supervised ML 알고리즘은 이 Labeled Data로 부터 학습한다.  
-
 - 데이터가 꼭 포함해야 하는 두가지 : **The Target(answer), Variables/Features(변수들)**
-
 - 만약, 이메일 분류의 문제라면 target은 이 메일이 spam 인지 아닌지를 나타내는 값이다.  
   그에 비해 variables가 될 수 있는 것은, 보낸사람 주소, 제목, 내용, 전송시간, 그 전의 이력
-
 - 이 labeled form의 데이터를 모으는것이(때로 가공하는 것이) ML에서 제일 중요한 단계이기도 하다
-
 - 데이터들의 대표성(너무 치우치지 않은지)도 검토해야 한다.
 
 ## 분석하기 ( Analyzing Your Data )
 
 - ML 알고리즘에 데이터를 제공하기 전에, 전체 데이터에 대한 조사가 필요하다.
-
 - 조사하는 유효한 방법은 summarize와 visualize 이다.
-
 - 데이터의 품질이 모델의 예측신뢰도를 결정한다.
-
 - 분석을 할때는 아래 두가지를 고려한다.
-     
+    
   데이터의 요약 - 데이터의 분포를 파악하고 (치우치지 않았는지)와 적절한 데이터인지  
   데이터의 인과관계 - variable과 target의 연관성을 아는것이 중요하다.    
   _AWS에서는 data source에 대한 review에서 데이터 분석결과를 볼 수 있다._
